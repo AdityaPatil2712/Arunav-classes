@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "Arunav Classes"
+description = "A clean, modern, professional website for Arunav Classes — a coaching institute offering Foundation Board (5th–10th) and Integrated 11th & 12th programs. Features a hero with stats, campus gallery, course cards, student testimonials, Web3Forms contact form, and a WhatsApp chat button."
+version = "1.0.0"
+id = "artifacts/arunav-classes"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 25482
+
+[services.development]
+run = "pnpm --filter @workspace/arunav-classes run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/arunav-classes", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/arunav-classes/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "25482"
+BASE_PATH = "/"

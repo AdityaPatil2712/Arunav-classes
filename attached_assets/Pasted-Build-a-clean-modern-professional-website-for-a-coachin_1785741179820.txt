@@ -1,0 +1,84 @@
+Build a clean, modern, professional website for a coaching institute called 
+"Arunav Classes". All content must be in English. Do not use any video 
+content anywhere — only static photos.
+
+GENERAL STYLE
+- Clean, minimal, professional design suitable for a coaching/education 
+  business — trustworthy and easy to read, not flashy.
+- Fully responsive (mobile and desktop).
+- Simple navigation: Home, Courses, Campus Gallery, Student Feedback, 
+  Contact.
+
+LOGO
+- Place the uploaded logo image in the top-left of the header/navbar, 
+  sized appropriately so it looks sharp and clear (not stretched or 
+  pixelated). File: [logo-image.jpg — I will upload this].
+
+CAMPUS GALLERY SECTION
+Create a "Campus Gallery" section with 4 image cards, each with a clear 
+caption/headline below or overlaid on the image:
+1. Image 1 — caption: "Classroom"
+2. Image 2 — caption: "Bright Students"
+3. Image 3 — caption: "Awards"
+4. Image 4 — caption: "Mentorship and Career Guidance"
+(I will upload these 4 images — use them in this exact order with these 
+exact captions.)
+
+STATS
+Somewhere prominent (hero section or near the gallery), display the 
+stat: "3000+ Students Mentored" in a visually prominent way (large 
+number, small label underneath).
+
+"HEAR FROM OUR STUDENTS" SECTION
+Create a testimonials section with 3 student feedback cards. Use this 
+exact data for the first one, and generate 2 more in the same format 
+using authentic Maharashtrian student names:
+1. Diya Avare — 96.60% — 10th Std — [short positive feedback quote about 
+   Arunav Classes]
+2. [Generate a Maharashtrian name] — [a realistic percentage like 94-98%] 
+   — [10th or 12th Std] — [short positive feedback quote]
+3. [Generate a Maharashtrian name] — [a realistic percentage] — [10th or 
+   12th Std] — [short positive feedback quote]
+Each card should show: student name, percentage/score, class/std, and a 
+1-2 sentence testimonial quote.
+
+"COURSES DESIGNED FOR EXCELLENCE" SECTION
+Create two course cards:
+
+Card 1 — "Foundation Board (5th to 10th)"
+List these features clearly (as bullet points or icons with short labels):
+- Weekly Tests
+- Special Batches
+- Personal Attention
+- Dedicated Staff for Each Subject
+- Monthly Progress Report
+
+Card 2 — "Integrated 11th and 12th Batch"
+(This replaces any generic "Higher Secondary" naming — use this exact 
+title.) Include similar structure/styling to Card 1, with relevant 
+feature bullets for this level.
+
+CONTACT FORM — WEB3FORMS INTEGRATION
+Add a contact section with a form (Name, Email, Phone, Message fields) 
+that submits via Web3Forms (https://web3forms.com) so form submissions 
+are sent directly to my email. Use the standard Web3Forms fetch/POST 
+integration with an access_key field (I will provide my Web3Forms access 
+key as an environment variable called WEB3FORMS_ACCESS_KEY — read it from 
+there, do not hardcode it). Show a clear success/error message after 
+submission.
+
+In addition to the form, add a separate "Chat on WhatsApp" button 
+(distinct from the form) that opens WhatsApp with a pre-filled message, 
+using a wa.me link, e.g.:
+https://wa.me/91XXXXXXXXXX?text=Hi%2C%20I%27m%20interested%20in%20Arunav%20Classes
+(I will provide the actual WhatsApp number to insert.) Note in your 
+response that Web3Forms only delivers email — the WhatsApp button is a 
+separate, standard click-to-chat link, not a form submission.
+
+DEPLOYMENT NOTES
+- Use plain HTML/CSS/JS (or React if simpler for you to build cleanly) — 
+  keep it lightweight since this needs to deploy easily on Render later.
+- Use environment variables for the Web3Forms access key, never hardcode 
+  it in the code.
+- Make sure all image files are referenced from a local /public or /assets 
+  folder so I can easily swap them later.
