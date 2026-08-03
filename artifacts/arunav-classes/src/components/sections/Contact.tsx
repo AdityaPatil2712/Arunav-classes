@@ -30,19 +30,13 @@ export function Contact() {
   const onSubmit = async (data: FormValues) => {
     setIsSubmitting(true);
     try {
-      const response = await fetch("https://api.web3forms.com/submit", {
+      const response = await fetch(`${import.meta.env.BASE_URL}api/contact`, {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-        },
-        body: JSON.stringify({
-          access_key: import.meta.env.VITE_WEB3FORMS_ACCESS_KEY,
-          ...data,
-        }),
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify(data),
       });
 
-      const result = await response.json();
+      const result = await response.json() as { success?: boolean; error?: string };
 
       if (result.success) {
         toast({
@@ -51,7 +45,7 @@ export function Contact() {
         });
         reset();
       } else {
-        throw new Error(result.message || "Submission failed");
+        throw new Error(result.error || "Submission failed");
       }
     } catch (err) {
       const msg = err instanceof Error ? err.message : "Unknown error";
