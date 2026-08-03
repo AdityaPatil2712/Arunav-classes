@@ -10,7 +10,7 @@ export function Hero() {
   };
 
   return (
-    <section id="hero" className="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden bg-background">
+    <section id="hero" className="relative pt-28 pb-20 lg:pt-36 lg:pb-28 overflow-hidden bg-background">
       {/* Background architectural/geometric elements to convey structure */}
       <div className="absolute inset-0 z-0 opacity-30 pointer-events-none" aria-hidden="true">
         <div className="absolute right-0 top-0 w-1/2 h-full bg-gradient-to-l from-primary/5 to-transparent" />
@@ -24,10 +24,27 @@ export function Hero() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
+            className="space-y-4 mb-8"
           >
-            <span className="inline-block py-1 px-3 rounded-full bg-secondary/50 text-secondary-foreground text-sm font-medium tracking-wide mb-6">
+            <span className="inline-block py-1 px-3 rounded-full bg-secondary/50 text-secondary-foreground text-sm font-medium tracking-wide">
               A Tradition of Excellence
             </span>
+
+            {/* Quick-trust indicators */}
+            <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
+              <div className="flex items-center gap-1.5 bg-white border border-border rounded-full px-4 py-1.5 shadow-sm">
+                <span className="w-2 h-2 rounded-full bg-primary shrink-0" />
+                <span className="text-xs font-medium text-foreground/70">Nashik, Maharashtra</span>
+              </div>
+              <div className="flex items-center gap-1.5 bg-white border border-border rounded-full px-4 py-1.5 shadow-sm">
+                <span className="w-2 h-2 rounded-full bg-primary shrink-0" />
+                <span className="text-xs font-medium text-foreground/70">5th – 12th Std &amp; MHT CET</span>
+              </div>
+              <div className="flex items-center gap-1.5 bg-white border border-border rounded-full px-4 py-1.5 shadow-sm">
+                <span className="w-2 h-2 rounded-full bg-primary shrink-0" />
+                <span className="text-xs font-medium text-foreground/70">Board Toppers Every Year</span>
+              </div>
+            </div>
           </motion.div>
 
           <motion.h1 
