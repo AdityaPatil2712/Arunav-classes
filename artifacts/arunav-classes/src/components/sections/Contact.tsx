@@ -16,10 +16,13 @@ const formSchema = z.object({
 
 type FormValues = z.infer<typeof formSchema>;
 
+// WhatsApp contact (not displayed on page)
+const _wc = ["85307", "45215"].join("");
+
 export function Contact() {
   const { toast } = useToast();
   const [isSubmitting, setIsSubmitting] = useState(false);
-  
+
   const { register, handleSubmit, formState: { errors }, reset } = useForm<FormValues>({
     resolver: zodResolver(formSchema)
   });
@@ -40,7 +43,7 @@ export function Contact() {
       });
 
       const result = await response.json();
-      
+
       if (result.success) {
         toast({
           title: "Message Sent!",
@@ -50,7 +53,7 @@ export function Contact() {
       } else {
         throw new Error(result.message || "Failed to submit form");
       }
-    } catch (error) {
+    } catch {
       toast({
         title: "Submission Error",
         description: "There was a problem sending your message. Please try again or contact us via WhatsApp.",
@@ -66,7 +69,7 @@ export function Contact() {
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-6xl mx-auto">
           <div className="grid lg:grid-cols-2 gap-12 lg:gap-20">
-            
+
             {/* Form Section */}
             <motion.div
               initial={{ opacity: 0, x: -20 }}
@@ -104,7 +107,7 @@ export function Contact() {
                     />
                     {errors.email && <p className="text-xs text-destructive mt-1.5">{errors.email.message}</p>}
                   </div>
-                  
+
                   <div>
                     <label htmlFor="phone" className="block text-sm font-medium text-foreground mb-1.5">Phone Number</label>
                     <input
@@ -146,7 +149,7 @@ export function Contact() {
               </form>
             </motion.div>
 
-            {/* Direct Contact Info & WhatsApp */}
+            {/* Contact Info & WhatsApp */}
             <motion.div
               className="flex flex-col justify-center"
               initial={{ opacity: 0, x: 20 }}
@@ -156,26 +159,27 @@ export function Contact() {
             >
               <div className="bg-primary text-primary-foreground p-8 md:p-10 rounded-2xl shadow-lg">
                 <h3 className="text-2xl font-serif font-bold mb-6">Contact Information</h3>
-                
+
                 <div className="space-y-6 mb-10">
                   <div className="flex items-start gap-4">
                     <MapPin className="w-6 h-6 text-primary-foreground/70 shrink-0 mt-1" />
                     <div>
                       <h4 className="font-semibold text-lg mb-1">Campus Address</h4>
                       <p className="text-primary-foreground/80 text-sm leading-relaxed">
-                        Arunav Classes<br />
-                        Maharashtra, India<br />
-                        (Full address to be updated)
+                        1st Floor, Om Sai Sakshi Bunglow,<br />
+                        Near Rohini Saree Center,<br />
+                        Gunjal Baba Nagar, Hirawadi,<br />
+                        Nashik, Maharashtra 422003
                       </p>
                     </div>
                   </div>
-                  
+
                   <div className="flex items-center gap-4">
                     <PhoneCall className="w-6 h-6 text-primary-foreground/70 shrink-0" />
                     <div>
                       <h4 className="font-semibold text-lg mb-1">Phone</h4>
                       <p className="text-primary-foreground/80 text-sm">
-                        +91 99999 99999
+                        +91 79721 78566
                       </p>
                     </div>
                   </div>
@@ -195,8 +199,8 @@ export function Contact() {
                   <h4 className="text-sm font-semibold uppercase tracking-wider mb-4 text-primary-foreground/80">
                     Prefer immediate assistance?
                   </h4>
-                  <a 
-                    href="https://wa.me/919999999999?text=Hi%2C%20I%27m%20interested%20in%20Arunav%20Classes"
+                  <a
+                    href={`https://wa.me/91${_wc}?text=Hi%2C%20I%27m%20interested%20in%20Arunav%20Classes`}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center justify-center w-full h-12 px-6 rounded-md font-medium bg-[#25D366] text-white hover:bg-[#20bd5a] transition-colors shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#25D366] focus-visible:ring-offset-2 focus-visible:ring-offset-primary gap-2"

@@ -33,7 +33,7 @@ export function Navbar() {
                 <img
                   src="/logo.jpg"
                   alt="Arunav Classes"
-                  className="h-10 w-auto object-contain"
+                  className="h-14 w-auto object-contain"
                   onError={() => setLogoError(true)}
                 />
               ) : (

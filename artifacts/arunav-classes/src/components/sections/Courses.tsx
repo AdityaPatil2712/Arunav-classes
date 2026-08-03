@@ -27,6 +27,19 @@ export function Courses() {
         "Monthly Progress Report",
         "Career Guidance Seminars"
       ]
+    },
+    {
+      title: "MHT CET Batch",
+      subtitle: "Engineering & Pharmacy Entrance",
+      description: "Focused preparation for MHT CET with intensive problem-solving and exam strategy.",
+      features: [
+        "Physics, Chemistry & Maths",
+        "Mock Tests & Previous Papers",
+        "Concept-to-Application Training",
+        "Dedicated Expert Faculty",
+        "Performance Tracking",
+        "Exam Strategy Sessions"
+      ]
     }
   ];
 
@@ -34,7 +47,7 @@ export function Courses() {
     <section id="courses" className="py-20 bg-white">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-3xl mx-auto mb-16">
-          <motion.h2 
+          <motion.h2
             className="text-3xl md:text-4xl font-serif font-bold text-primary mb-4"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -43,7 +56,7 @@ export function Courses() {
           >
             Structured For Success
           </motion.h2>
-          <motion.p 
+          <motion.p
             className="text-lg text-muted-foreground"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -54,19 +67,19 @@ export function Courses() {
           </motion.p>
         </div>
 
-        <div className="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
           {courses.map((course, index) => (
             <motion.div
               key={index}
-              className="bg-background rounded-2xl p-8 border border-border shadow-sm relative overflow-hidden flex flex-col"
+              className="bg-background rounded-2xl p-8 border-2 border-border shadow-sm relative overflow-hidden flex flex-col cursor-pointer transition-all duration-300 hover:border-primary hover:shadow-[0_0_24px_rgba(30,58,95,0.18)] hover:-translate-y-1"
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: index * 0.2 }}
+              transition={{ duration: 0.5, delay: index * 0.15 }}
             >
               {/* Top Accent Line */}
               <div className="absolute top-0 left-0 right-0 h-2 bg-primary" />
-              
+
               <div className="mb-6 mt-2">
                 <h3 className="text-2xl font-serif font-bold text-foreground mb-1">{course.title}</h3>
                 <p className="text-primary font-medium">{course.subtitle}</p>
