@@ -51,12 +51,13 @@ export function Contact() {
         });
         reset();
       } else {
-        throw new Error(result.message || "Failed to submit form");
+        throw new Error(result.message || "Submission failed");
       }
-    } catch {
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : "Unknown error";
       toast({
-        title: "Submission Error",
-        description: "There was a problem sending your message. Please try again or contact us via WhatsApp.",
+        title: "Submission Failed",
+        description: msg || "There was a problem sending your message. Please try WhatsApp instead.",
         variant: "destructive"
       });
     } finally {
